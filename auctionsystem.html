@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auction Management System</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    background: linear-gradient(135deg,#0f172a,#1e293b);
+
+
+
+
+    color:white;
+    min-height:100vh;
+}
+
+.auction-card{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:25px;
+}
+
+.team-btn{
+    height:60px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.player-img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    border:4px solid cyan;
+}
+
+.bid-box{
+    font-size:30px;
+    color:#00ff99;
+    font-weight:bold;
+}
+
+.timer{
+    font-size:35px;
+    color:orange;
+    font-weight:bold;
+}
+
+.history{
+    max-height:250px;
+    overflow-y:auto;
+}
+</style>
+</head>
+<body>
+
+<div class="container py-4">
+
+<h1 class="text-center mb-4">
+🏆 Auction Management System
+</h1>
+
+<div class="auction-card">
+
+<div class="text-center">
+
+<img src="https://via.placeholder.com/150"
+class="player-img">
+
+<h2 id="playerName">Virat Kohli</h2>
+
+<p>Base Price: ₹1000</p>
+
+<div class="timer" id="timer">
+30
+</div>
+
+</div>
+
+<hr>
+
+<h3>
+Current Bid:
+<span class="bid-box" id="currentBid">
+₹1000
+</span>
+</h3>
+
+<h4>
+Highest Bidder:
+<span id="highestBidder">
+No Bid Yet
+</span>
+</h4>
+
+<div class="row mt-4">
+
+<div class="col-md-4 mb-3">
+<button class="btn btn-primary team-btn w-100"
+onclick="placeBid('Titans')">
+Titans
+</button>
+</div>
+
+<div class="col-md-4 mb-3">
+<button class="btn btn-success team-btn w-100"
+onclick="placeBid('Warriors')">
+Warriors
+</button>
+</div>
+
+<div class="col-md-4 mb-3">
+<button class="btn btn-warning team-btn w-100"
+onclick="placeBid('Kings')">
+Kings
+</button>
+</div>
+
+<div class="col-md-4 mb-3">
+<button class="btn btn-danger team-btn w-100"
+onclick="placeBid('Royals')">
+Royals
+</button>
+</div>
+
+<div class="col-md-4 mb-3">
+<button class="btn btn-info team-btn w-100"
+onclick="placeBid('Strikers')">
+Strikers
+</button>
+</div>
+
+<div class="col-md-4 mb-3">
+<button class="btn btn-dark team-btn w-100"
+onclick="placeBid('Challengers')">
+Challengers
+</button>
+</div>
+
+</div>
+
+<button class="btn btn-warning w-100 mt-3"
+onclick="declareWinner()">
+Declare Winner
+</button>
+
+<hr>
+
+<h4>Bid History</h4>
+
+<ul id="history"
+class="list-group history">
+</ul>
+
+</div>
+
+<div class="auction-card mt-4">
+
+<h3>Team Purse</h3>
+
+<table class="table table-dark table-striped">
+<thead>
+<tr>
+<th>Team</th>
+<th>Remaining Amount</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>Titans</td>
+<td id="Titans">50000</td>
+</tr>
+
+<tr>
+<td>Warriors</td>
+<td id="Warriors">50000</td>
+</tr>
+
+<tr>
+<td>Kings</td>
+<td id="Kings">50000</td>
+</tr>
+
+<tr>
+<td>Royals</td>
+<td id="Royals">50000</td>
+</tr>
+
+<tr>
+<td>Strikers</td>
+<td id="Strikers">50000</td>
+</tr>
+
+<tr>
+<td>Challengers</td>
+<td id="Challengers">50000</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+let currentBid = 1000;
+let highestBidder = "";
+
+let purse = {
+    Titans:50000,
+    Warriors:50000,
+    Kings:50000,
+    Royals:50000,
+    Strikers:50000,
+    Challengers:50000
+};
+
+function placeBid(team){
+
+    currentBid += 500;
+
+    highestBidder = team;
+
+    document.getElementById("currentBid")
+    .innerText = "₹" + currentBid;
+
+    document.getElementById("highestBidder")
+    .innerText = team;
+
+    let li = document.createElement("li");
+
+    li.className="list-group-item";
+
+    li.innerHTML =
+    team + " bid ₹" + currentBid;
+
+    document.getElementById("history")
+    .prepend(li);
+}
+
+function declareWinner(){
+
+    if(highestBidder==""){
+        alert("No bids placed");
+        return;
+    }
+
+    purse[highestBidder] =
+    purse[highestBidder] - currentBid;
+
+    document.getElementById(highestBidder)
+    .innerText =
+    purse[highestBidder];
+
+    alert(
+    "Winner: " +
+    highestBidder +
+    "\nPrice: ₹" +
+    currentBid
+    );
+}
+
+let time = 30;
+
+let timer =
+setInterval(()=>{
+
+document.getElementById("timer")
+.innerText = time;
+
+time--;
+
+if(time < 0){
+
+clearInterval(timer);
+
+alert(
+"Auction Closed\nWinner: "
++ highestBidder
+);
+
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>
